@@ -416,6 +416,7 @@ for (const p of pages) {
 copyDir(path.join(SRC, 'assets'), path.join(OUT, 'assets'));
 copyDir(path.join(SRC, 'icons'), path.join(OUT, 'icons'));
 copyDir(path.join(SRC, 'vendor'), path.join(OUT, 'vendor'));
+copyDir(path.join(SRC, 'root'), OUT); // files served at the site root, e.g. Search Console verification
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
 
 fs.writeFileSync(path.join(OUT, 'manifest.webmanifest'), JSON.stringify({
