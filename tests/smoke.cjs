@@ -159,7 +159,7 @@ async function runDoc(page, files, slug, d, i, multi) {
   page.on('pageerror', (e) => fail(`page error: ${e.message}`));
   await page.goto('about:blank');
   const files = await makeImages(page);
-  for (const ex of data.exams) {
+  for (const ex of data.exams.filter((e) => !e.inherits)) {
     await page.goto(`${base}exam/${ex.slug}/`);
     console.log(ex.slug);
     for (let i = 0; i < ex.docs.length; i++) await runDoc(page, files, ex.slug, ex.docs[i], i, ex.docs.length > 1);

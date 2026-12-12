@@ -622,6 +622,222 @@
         "title": "CTET September 2026 Information Bulletin",
         "url": "https://cdnbbsr.s3waas.gov.in/s3443dec3062d0286986e21dc0631734c9/uploads/2026/05/202605111250310617.pdf"
       }
+    },
+    {
+      "slug": "ibps-po",
+      "inherits": "ibps",
+      "name": {
+        "en": "IBPS PO",
+        "hi": "IBPS PO"
+      },
+      "covers": {
+        "en": "Probationary Officer / Management Trainee (CRP PO/MT)",
+        "hi": "प्रोबेशनरी ऑफ़िसर / मैनेजमेंट ट्रेनी (CRP PO/MT)"
+      }
+    },
+    {
+      "slug": "ibps-clerk",
+      "inherits": "ibps",
+      "name": {
+        "en": "IBPS Clerk",
+        "hi": "IBPS क्लर्क"
+      },
+      "covers": {
+        "en": "Customer Service Associate (CRP CSA / Clerk)",
+        "hi": "कस्टमर सर्विस एसोसिएट (CRP CSA / क्लर्क)"
+      },
+      "notes": [
+        {
+          "en": "The sizes were checked against the IBPS PO-XVI notice. IBPS uses the same upload rules for Clerk, but confirm them in your own Clerk notice.",
+          "hi": "साइज़ IBPS PO-XVI नोटिस से जाँचे गए हैं। IBPS क्लर्क के लिए भी यही नियम रखता है, फिर भी अपने क्लर्क नोटिस में पुष्टि करें।"
+        }
+      ]
+    },
+    {
+      "slug": "ibps-rrb",
+      "inherits": "ibps",
+      "name": {
+        "en": "IBPS RRB",
+        "hi": "IBPS RRB"
+      },
+      "covers": {
+        "en": "Regional Rural Banks: Officer Scale I/II/III and Office Assistant",
+        "hi": "क्षेत्रीय ग्रामीण बैंक: ऑफ़िसर स्केल I/II/III और ऑफ़िस असिस्टेंट"
+      },
+      "notes": [
+        {
+          "en": "The sizes were checked against the IBPS PO-XVI notice. IBPS uses the same upload rules for RRB, but confirm them in your own RRB notice.",
+          "hi": "साइज़ IBPS PO-XVI नोटिस से जाँचे गए हैं। IBPS RRB के लिए भी यही नियम रखता है, फिर भी अपने RRB नोटिस में पुष्टि करें।"
+        }
+      ]
+    },
+    {
+      "slug": "ibps-so",
+      "inherits": "ibps",
+      "name": {
+        "en": "IBPS SO",
+        "hi": "IBPS SO"
+      },
+      "covers": {
+        "en": "Specialist Officer (IT, Agriculture, Law, HR, Marketing, Rajbhasha)",
+        "hi": "स्पेशलिस्ट ऑफ़िसर (IT, कृषि, लॉ, HR, मार्केटिंग, राजभाषा)"
+      },
+      "notes": [
+        {
+          "en": "The sizes were checked against the IBPS PO-XVI notice. IBPS uses the same upload rules for SO, but confirm them in your own SO notice.",
+          "hi": "साइज़ IBPS PO-XVI नोटिस से जाँचे गए हैं। IBPS SO के लिए भी यही नियम रखता है, फिर भी अपने SO नोटिस में पुष्टि करें।"
+        }
+      ]
+    },
+    {
+      "slug": "sbi-po",
+      "inherits": "sbi",
+      "name": {
+        "en": "SBI PO",
+        "hi": "SBI PO"
+      },
+      "covers": {
+        "en": "Probationary Officer (advertisement CRPD/PO/2026-27/09)",
+        "hi": "प्रोबेशनरी ऑफ़िसर (विज्ञापन CRPD/PO/2026-27/09)"
+      }
+    },
+    {
+      "slug": "sbi-clerk",
+      "inherits": "sbi",
+      "name": {
+        "en": "SBI Clerk",
+        "hi": "SBI क्लर्क"
+      },
+      "covers": {
+        "en": "Junior Associate, Customer Support & Sales (CRPD/CR/2026-27/17)",
+        "hi": "जूनियर एसोसिएट, कस्टमर सपोर्ट और सेल्स (CRPD/CR/2026-27/17)"
+      }
+    },
+    {
+      "slug": "ssc-cgl",
+      "inherits": "ssc",
+      "name": {
+        "en": "SSC CGL",
+        "hi": "SSC CGL"
+      },
+      "covers": {
+        "en": "Combined Graduate Level Examination",
+        "hi": "संयुक्त स्नातक स्तरीय परीक्षा"
+      }
+    },
+    {
+      "slug": "ssc-chsl",
+      "inherits": "ssc",
+      "name": {
+        "en": "SSC CHSL",
+        "hi": "SSC CHSL"
+      },
+      "covers": {
+        "en": "Combined Higher Secondary Level (10+2) Examination",
+        "hi": "संयुक्त उच्चतर माध्यमिक स्तर (10+2) परीक्षा"
+      }
+    },
+    {
+      "slug": "ssc-mts",
+      "inherits": "ssc",
+      "name": {
+        "en": "SSC MTS",
+        "hi": "SSC MTS"
+      },
+      "covers": {
+        "en": "Multi-Tasking Staff and Havaldar",
+        "hi": "मल्टी-टास्किंग स्टाफ़ और हवलदार"
+      }
+    },
+    {
+      "slug": "ssc-gd",
+      "inherits": "ssc",
+      "name": {
+        "en": "SSC GD Constable",
+        "hi": "SSC GD कांस्टेबल"
+      },
+      "covers": {
+        "en": "Constable (GD) in CAPFs, SSF, Assam Rifles and NCB",
+        "hi": "CAPF, SSF, असम राइफ़ल्स और NCB में कांस्टेबल (GD)"
+      },
+      "notes": [
+        {
+          "en": "Older GD notices asked for a 20–50 KB photo upload. Check whether your notice uses live capture or an upload.",
+          "hi": "पुराने GD नोटिस में 20–50 KB फ़ोटो अपलोड माँगी जाती थी। देखें कि आपके नोटिस में लाइव फ़ोटो है या अपलोड।"
+        }
+      ]
+    },
+    {
+      "slug": "rrb-ntpc",
+      "inherits": "rrb",
+      "name": {
+        "en": "RRB NTPC",
+        "hi": "RRB NTPC"
+      },
+      "covers": {
+        "en": "Non-Technical Popular Categories, Graduate (CEN 06/2026) and Undergraduate (CEN 07/2026)",
+        "hi": "नॉन-टेक्निकल पॉपुलर कैटेगरी, ग्रेजुएट (CEN 06/2026) और अंडरग्रेजुएट (CEN 07/2026)"
+      }
+    },
+    {
+      "slug": "rrb-group-d",
+      "inherits": "rrb",
+      "name": {
+        "en": "RRB Group D",
+        "hi": "RRB ग्रुप D"
+      },
+      "covers": {
+        "en": "Level 1 posts: Track Maintainer, Helper, Assistant and others",
+        "hi": "लेवल 1 पद: ट्रैक मेंटेनर, हेल्पर, असिस्टेंट आदि"
+      }
+    },
+    {
+      "slug": "rrb-alp",
+      "inherits": "rrb",
+      "name": {
+        "en": "RRB ALP",
+        "hi": "RRB ALP"
+      },
+      "covers": {
+        "en": "Assistant Loco Pilot",
+        "hi": "असिस्टेंट लोको पायलट"
+      }
+    },
+    {
+      "slug": "upsc-cse",
+      "inherits": "upsc",
+      "name": {
+        "en": "UPSC Civil Services",
+        "hi": "UPSC सिविल सेवा"
+      },
+      "covers": {
+        "en": "Civil Services (IAS, IPS, IFS) Preliminary Examination",
+        "hi": "सिविल सेवा (IAS, IPS, IFS) प्रारंभिक परीक्षा"
+      }
+    },
+    {
+      "slug": "upsc-nda",
+      "inherits": "upsc",
+      "name": {
+        "en": "UPSC NDA",
+        "hi": "UPSC NDA"
+      },
+      "covers": {
+        "en": "National Defence Academy and Naval Academy Examination",
+        "hi": "राष्ट्रीय रक्षा अकादमी और नौसेना अकादमी परीक्षा"
+      }
+    },
+    {
+      "slug": "upsc-cds",
+      "inherits": "upsc",
+      "name": {
+        "en": "UPSC CDS",
+        "hi": "UPSC CDS"
+      },
+      "covers": {
+        "en": "Combined Defence Services Examination",
+        "hi": "संयुक्त रक्षा सेवा परीक्षा"
+      }
     }
   ]
 }

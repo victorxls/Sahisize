@@ -210,3 +210,4 @@ footer nav { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 8px; }
 .faq details { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
 .faq summary { cursor: pointer; font-weight: 600; }
 .faq p { margin: 8px 0 2px; }
+.variants { margin-top: 10px; }

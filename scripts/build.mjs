@@ -13,6 +13,15 @@ const SITE_URL = process.env.SITE_URL ? process.env.SITE_URL.replace(/\/*$/, '/'
 
 const site = readJson('data/site.json');
 const data = readJson('data/exams.json');
+// Exam variants ("inherits": parent slug) reuse the parent's sizes, sources and checks,
+// with their own name, coverage and extra notes.
+data.exams = data.exams.map((e) => {
+  if (!e.inherits) return e;
+  const parent = data.exams.find((x) => x.slug === e.inherits && !x.inherits);
+  if (!parent) throw new Error(`${e.slug} inherits unknown exam ${e.inherits}`);
+  const base = JSON.parse(JSON.stringify(parent));
+  return { ...base, ...e, notes: [...(e.notes || []), ...base.notes], parentSlug: parent.slug };
+});
 const T = data.docTypes;
 
 // Resolve doc kind and labels once.
@@ -151,12 +160,13 @@ const docSummary = (ex) => ({
 // Home
 {
   const cats = data.categories.map((c) => {
-    const list = data.exams.filter((e) => e.cat === c.id);
+    const list = data.exams.filter((e) => e.cat === c.id && !e.inherits);
+    const variants = data.exams.filter((e) => e.cat === c.id && e.inherits);
     if (!list.length) return '';
     return `<h3>${hx(c)}</h3>
 <div class="grid">
 ${list.map((e) => `  <a class="card" href="exam/${e.slug}/"><strong>${hx(e.name)}</strong>${hx(docSummary(e))}${e.verified ? `<em class="tick">✓ ${h('Official sizes', 'आधिकारिक साइज़')}</em>` : ''}</a>`).join('\n')}
-</div>`;
+</div>${variants.length ? `\n<div class="other variants">${variants.map((e) => `<a href="exam/${e.slug}/">${hx(e.name)}</a>`).join('\n')}</div>` : ''}`;
   }).join('\n');
   const body = `
 <h1>${hx(site.tagline)}</h1>
@@ -174,7 +184,8 @@ ${list.map((e) => `  <a class="card" href="exam/${e.slug}/"><strong>${hx(e.name)
   <a class="card" href="convert/jpg/"><strong>${h('Convert to JPG', 'JPG में बदलें')}</strong>${h('PNG, WebP, screenshots', 'PNG, WebP, स्क्रीनशॉट')}</a>
   <a class="card" href="custom/"><strong>${h('Custom size', 'कस्टम साइज़')}</strong>${h('Any pixels and KB', 'कोई भी पिक्सेल और KB')}</a>
 </div>
-<h2>${h('PDF tools', 'PDF टूल')}</h2>
+<h2>${h('SahiSize PDF: free PDF tools that fit form limits', 'SahiSize PDF: फ़ॉर्म की सीमा में फ़िट होने वाले मुफ़्त PDF टूल')}</h2>
+<p class="muted">${h('Compress, merge, unlock and convert PDFs right on your phone. Nothing is uploaded, and every tool can hit an exact KB limit.', 'PDF को अपने फ़ोन पर ही कंप्रेस, मर्ज, अनलॉक और कन्वर्ट करें। कुछ भी अपलोड नहीं होता, और हर टूल सही KB सीमा में फ़ाइल बनाता है।')}</p>
 <div class="grid">
   <a class="card" href="pdf/compress/"><strong>${h('Compress PDF', 'PDF कंप्रेस करें')}</strong>${h('Under 100, 200, 300 KB…', '100, 200, 300 KB से कम…')}</a>
   <a class="card" href="pdf/"><strong>${h('Image to PDF', 'इमेज से PDF')}</strong>${h('Certificates as one A4 PDF', 'प्रमाण पत्र, एक A4 PDF में')}</a>
@@ -672,7 +683,7 @@ ${examLinks(up)}
 </div>`;
     pages.push({
       urlPath, depth,
-      html: layout({ title: `${t.title} | ${site.name}`, description: t.desc, urlPath, depth, body, scripts: ['assets/pdf.js'], jsonld: toolPageLd(enOf(t.h1), urlPath) }),
+      html: layout({ title: `${t.title} | ${site.name} PDF`, description: t.desc, urlPath, depth, body, scripts: ['assets/pdf.js'], jsonld: toolPageLd(enOf(t.h1), urlPath) }),
     });
   }
 }
