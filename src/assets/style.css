@@ -211,3 +211,4 @@ footer nav { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 8px; }
 .faq summary { cursor: pointer; font-weight: 600; }
 .faq p { margin: 8px 0 2px; }
 .variants { margin-top: 10px; }
+.btn.wa { display: flex; width: 100%; margin: 4px 0 10px; background: #25d366; border-color: #25d366; color: #06301a; }

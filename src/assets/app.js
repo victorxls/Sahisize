@@ -87,6 +87,7 @@
       'यह इमेज नहीं खुली। JPG या PNG फ़ाइल आज़माएँ। अगर आपका फ़ोन HEIC फ़ोटो सेव करता है, तो फ़ोटो का स्क्रीनशॉट लेकर इस्तेमाल करें।'),
     tooBig: h('This size cannot fit under the KB limit. Reduce the width and height.', 'इस साइज़ में फ़ाइल KB सीमा से कम नहीं हो सकती। चौड़ाई और ऊँचाई कम करें।'),
     failed: h('Something went wrong. Please try again.', 'कुछ गड़बड़ हुई। कृपया फिर से कोशिश करें।'),
+    wa: h('Helpful? Share with friends on WhatsApp', 'काम आया? दोस्तों को WhatsApp पर भेजें'),
     inApp: h('If the download does not start, open this page in Chrome.', 'अगर डाउनलोड शुरू न हो, तो यह पेज Chrome में खोलें।'),
   };
 
@@ -174,6 +175,7 @@
           <a class="btn primary download" href="#" download>⬇ ${S.download}</a>
           <button type="button" class="btn share" hidden>${S.share}</button>
         </div>
+        <a class="btn wa" href="#" target="_blank" rel="noopener">${S.wa}</a>
         <div class="actions">
           <button type="button" class="btn ghost edit-again">${S.editAgain}</button>
           <button type="button" class="btn ghost again">${S.again}</button>
@@ -634,6 +636,7 @@
         }
       } catch (e) { /* File constructor unsupported */ }
 
+      $('.wa').href = waLink();
       const r = $('.s-result');
       r.dataset.bytes = String(res.bytes);
       r.dataset.w = String(s.w);
@@ -943,6 +946,13 @@
   }
 
   // ---------------------------------------------------------------- small utils
+  function waLink() {
+    const url = location.href.split('#')[0].split('?')[0];
+    const text = document.documentElement.getAttribute('data-lang') === 'hi'
+      ? `परीक्षा फ़ॉर्म के लिए फ़ोटो, हस्ताक्षर और PDF को सही KB साइज़ में बनाने का मुफ़्त टूल। फ़ोन पर चलता है, कुछ भी अपलोड नहीं होता: ${url}`
+      : `Free tool to make exam photos, signatures and PDFs the exact KB size. Works on your phone and nothing is uploaded: ${url}`;
+    return `https://wa.me/?text=${encodeURIComponent(text)}`;
+  }
   function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
   function esc(v) { return String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
   function nextFrame() { return new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0))); }
@@ -960,6 +970,6 @@
   // Shared with other tools on the site (pdf.js).
   window.SahiSize = {
     h, decodeToCanvas, whiten, drawScaled, rotate90, makeCanvas, toJpeg, byteLimits, fmtNum, nextFrame, encodeJpeg,
-    LOAD_MAX_SIDE, privacyText: S.privacy, inAppText: S.inApp, badFileText: S.badFile,
+    waLink, waText: S.wa, LOAD_MAX_SIDE, privacyText: S.privacy, inAppText: S.inApp, badFileText: S.badFile,
   };
 })();

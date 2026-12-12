@@ -147,6 +147,7 @@
         <a class="btn primary download" href="#" download>⬇ ${T.download}</a>
         <button type="button" class="btn share" hidden>${T.share}</button>
       </div>
+      <a class="btn wa" href="#" target="_blank" rel="noopener">${X.waText}</a>
       <p class="muted small">${X.inAppText}</p>
     </div>`;
 
@@ -539,6 +540,7 @@
     r.dataset.pages = String(out.pages);
     r.dataset.ok = String(ok);
     r.dataset.kept = String(!!out.kept);
+    $('.wa').href = X.waLink();
     r.hidden = false;
     r.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
@@ -570,6 +572,7 @@
     const r = $('.s-result');
     r.dataset.count = String(list.length);
     r.dataset.ok = String(allOk);
+    $('.wa').href = X.waLink();
     r.hidden = false;
     r.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }

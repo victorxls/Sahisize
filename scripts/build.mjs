@@ -42,9 +42,10 @@ const VERSION = crypto.createHash('sha256')
   .update(JSON.stringify(data)).update(JSON.stringify(site))
   .digest('hex').slice(0, 10);
 
+const GC = site.goatcounter ? `https://${site.goatcounter}.goatcounter.com` : '';
 const CSP = [
-  "default-src 'self'", "script-src 'self'", "style-src 'self'", "img-src 'self' blob: data:",
-  "connect-src 'self'", "worker-src 'self'", "manifest-src 'self'", "object-src 'none'",
+  "default-src 'self'", "script-src 'self'", "style-src 'self'", `img-src 'self' blob: data:${GC ? ` ${GC}` : ''}`,
+  `connect-src 'self'${GC ? ` ${GC}` : ''}`, "worker-src 'self'", "manifest-src 'self'", "object-src 'none'",
   "base-uri 'self'", "form-action 'none'",
 ].join('; ');
 
@@ -114,6 +115,13 @@ ${canonical}
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 ${ogUrl}
+<meta property="og:site_name" content="${esc(site.name)}">
+<meta property="og:locale" content="en_IN">
+${SITE_URL ? `<meta property="og:image" content="${SITE_URL}icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SahiSize: exam photo, signature and PDF in the exact KB size">` : ''}
+<meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="${root}manifest.webmanifest">
 <link rel="icon" href="${root}icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${root}icons/icon-192.png">
@@ -144,6 +152,7 @@ ${body}
     `${esc(site.name)} का IBPS, SBI, SSC, RRB, UPSC, NTA, CBSE या किसी भी सरकारी संस्था से कोई संबंध नहीं है। “आधिकारिक” चिह्न वाले साइज़ आधिकारिक नोटिफ़िकेशन से जाँचे गए हैं, बाक़ी एग्ज़ाम-गाइड वेबसाइटों से लिए गए हैं। आख़िरी जाँच ${CHECKED} को। फ़ॉर्म जमा करने से पहले अपना आधिकारिक नोटिफ़िकेशन ज़रूर देखें।`)}</p>
 </footer>
 <script src="${root}assets/app.js?v=${VERSION}" defer></script>
+${GC ? `<script data-goatcounter="${GC}/count" async src="${root}vendor/goatcounter/count.js?v=${VERSION}"></script>` : ''}
 ${scripts.map((s) => `<script src="${root}${s}?v=${VERSION}" defer></script>`).join('\n')}
 </body>
 </html>
@@ -381,6 +390,7 @@ buildToolPages();
     'साइट GitHub Pages पर होस्ट है। किसी भी वेब होस्ट की तरह GitHub सामान्य सर्वर लॉग (जैसे IP एड्रेस) रख सकता है। ज़्यादा जानकारी के लिए GitHub की प्राइवेसी स्टेटमेंट देखें।')}</p>
 <p>${h('PDF files are read with pdf.js by Mozilla (Apache License 2.0), which also runs inside your browser.',
     'PDF फ़ाइलें Mozilla के pdf.js (Apache License 2.0) से पढ़ी जाती हैं, जो आपके ब्राउज़र के अंदर ही चलता है।')}</p>
+<p>${GC ? h('We count page visits with GoatCounter, an open-source, privacy-friendly counter. It uses no cookies and does not identify you; it records the page, the referring site, and your browser and screen size. Your files are never part of this.', 'हम GoatCounter से पेज विज़िट गिनते हैं, जो एक ओपन-सोर्स, प्राइवेसी का ध्यान रखने वाला काउंटर है। यह कुकी इस्तेमाल नहीं करता और आपकी पहचान नहीं करता; यह सिर्फ़ पेज, किस साइट से आए, और ब्राउज़र व स्क्रीन साइज़ दर्ज करता है। आपकी फ़ाइलें इसमें कभी शामिल नहीं होतीं।') : ''}</p>
 <p>${h('There are currently no ads and no analytics. If that changes, this page will be updated first.',
     'अभी साइट पर कोई विज्ञापन या एनालिटिक्स नहीं है। अगर यह बदलता है, तो पहले यह पेज अपडेट किया जाएगा।')}</p>
 ${contact}`;
